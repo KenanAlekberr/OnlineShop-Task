@@ -1,12 +1,16 @@
 package com.example.onlineshop.service;
 
 import com.example.onlineshop.dto.response.PaymentResponse;
+import com.example.onlineshop.dto.response.ReceiptItemResponse;
 import com.example.onlineshop.entity.ProductEntity;
 import com.example.onlineshop.entity.UserEntity;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
@@ -22,11 +26,16 @@ public class PaymentService {
             throw new RuntimeException("User not found!");
 
         Double totalPrice = 0.0;
+        List<ReceiptItemResponse> receipt = new ArrayList<>();
 
         for (var entry : user.getCart().entrySet()) {
             ProductEntity product = productService.getProductById(entry.getKey());
-            Integer quantiy = entry.getValue();
-            totalPrice += product.getPrice() * quantiy;
+
+            Integer quantity = entry.getValue();
+            Double itemTotal = product.getPrice() * quantity;
+            totalPrice += itemTotal;
+
+            receipt.add(new ReceiptItemResponse(product.getName(), product.getPrice(), quantity, itemTotal));
         }
 
         if (user.getBalance() < totalPrice)
@@ -41,6 +50,6 @@ public class PaymentService {
 
         user.getCart().clear();
 
-        return new PaymentResponse(totalPrice, user.getBalance());
+        return new PaymentResponse(totalPrice, user.getBalance(), receipt);
     }
 }
