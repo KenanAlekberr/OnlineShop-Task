@@ -1,0 +1,29 @@
+package com.example.onlineshop.controller;
+
+import com.example.onlineshop.dto.request.ProductRequest;
+import com.example.onlineshop.dto.response.ProductResponse;
+import com.example.onlineshop.service.ProductService;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.experimental.FieldDefaults;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/product")
+@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@AllArgsConstructor
+public class ProductController {
+    ProductService productService;
+
+    @PostMapping("/create")
+    public List<ProductResponse> saveProducts(@RequestBody List<ProductRequest> requests) {
+        return productService.saveProductsToStore(requests);
+    }
+
+    @GetMapping("/products")
+    public List<ProductResponse> getAllProducts() {
+        return productService.showProducts();
+    }
+}
