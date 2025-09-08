@@ -2,6 +2,7 @@ package com.example.onlineshop.service;
 
 import com.example.onlineshop.dto.request.CartRequest;
 import com.example.onlineshop.dto.response.CartResponse;
+import com.example.onlineshop.dto.response.ReceiptItemResponse;
 import com.example.onlineshop.entity.ProductEntity;
 import com.example.onlineshop.entity.UserEntity;
 import lombok.AccessLevel;
@@ -9,6 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
@@ -27,6 +29,8 @@ public class CartService {
 
         for (CartRequest request : cartRequests) {
             ProductEntity product = productService.getProductById(request.getProductId());
+            List<ReceiptItemResponse> receiptItem = new ArrayList<>();
+
 
             if (product == null)
                 throw new RuntimeException("Product with id " + request.getProductId() + " not found!");
