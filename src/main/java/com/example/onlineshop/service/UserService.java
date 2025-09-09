@@ -3,6 +3,7 @@ package com.example.onlineshop.service;
 import com.example.onlineshop.dto.request.UserRequest;
 import com.example.onlineshop.dto.response.UserResponse;
 import com.example.onlineshop.entity.UserEntity;
+import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -10,10 +11,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import static lombok.AccessLevel.PRIVATE;
+
 @Service
+@FieldDefaults(level = PRIVATE)
 public class UserService {
-    private final Map<Long, UserEntity> users = new HashMap<>();
-    private Long userIdCounter = 1L;
+    final Map<Long, UserEntity> users = new HashMap<>();
+    Long userIdCounter = 1L;
 
     public UserResponse createUser(UserRequest userRequest) {
         UserEntity user = new UserEntity(userIdCounter, userRequest.getName(), userRequest.getBalance(), new HashMap<>());

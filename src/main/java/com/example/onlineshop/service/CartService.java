@@ -5,7 +5,6 @@ import com.example.onlineshop.dto.response.CartResponse;
 import com.example.onlineshop.dto.response.ReceiptItemResponse;
 import com.example.onlineshop.entity.ProductEntity;
 import com.example.onlineshop.entity.UserEntity;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.experimental.FieldDefaults;
 import org.springframework.stereotype.Service;
@@ -14,8 +13,10 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import static lombok.AccessLevel.PRIVATE;
+
 @Service
-@FieldDefaults(level = AccessLevel.PRIVATE, makeFinal = true)
+@FieldDefaults(level = PRIVATE, makeFinal = true)
 @AllArgsConstructor
 public class CartService {
     ProductService productService;
